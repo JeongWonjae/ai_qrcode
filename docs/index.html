@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계좌이체</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 360px;
+            width: 100%;
+        }
+        .bank {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .account {
+            font-size: 28px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .name {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+        .copy-btn {
+            background: #0046FF;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .copy-btn:active {
+            background: #0033CC;
+        }
+        .copy-btn.copied {
+            background: #00C853;
+        }
+        .msg {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #00C853;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="bank">신한은행</div>
+        <div class="account">111-222-333-444</div>
+        <div class="name">정원재</div>
+        <button class="copy-btn" onclick="copyAccount()">계좌번호 복사</button>
+        <div class="msg" id="msg"></div>
+    </div>
+    <script>
+        function copyAccount() {
+            navigator.clipboard.writeText('111222333444').then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const msg = document.getElementById('msg');
+                btn.textContent = '복사 완료!';
+                btn.classList.add('copied');
+                msg.textContent = '뱅킹앱에 붙여넣기 하세요';
+                setTimeout(() => {
+                    btn.textContent = '계좌번호 복사';
+                    btn.classList.remove('copied');
+                    msg.textContent = '';
+                }, 3000);
+            });
+        }
+    </script>
+</body>
+</html>
